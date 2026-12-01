@@ -63,6 +63,11 @@ a {
     transform-style: preserve-3d;
     transition: transform 0.1s linear;
     perspective: 1000px;
+    cursor: pointer;
+
+    &:hover {
+        transform: scale(1.02);
+    }
 }
 
 @keyframes catDance {
