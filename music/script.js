@@ -74,7 +74,7 @@ cat.addEventListener("click", () => {
 
 // play logic
 const playButtons = document.querySelectorAll(
-  ".material-symbols-rounded.audio-toggle"
+  ".material-symbols-rounded.audio-toggle",
 );
 const coverImages = document.querySelectorAll(".track img");
 const audioElements = document.querySelectorAll("audio");

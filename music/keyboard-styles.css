@@ -51,6 +51,7 @@
     border-radius: 0;
     transition: transform 0.1s ease, box-shadow 0.08s ease;
     image-rendering: pixelated;
+    border-radius: 8px;
 }
 
 .piano-key::before {
