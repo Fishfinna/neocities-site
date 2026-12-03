@@ -49,6 +49,7 @@ a {
 
     color: var(--color-text);
     cursor: var(--pointer);
+    position: fixed;
 }
 
 #cat-with-guitar-image {
