@@ -7,12 +7,11 @@ window.addEventListener("load", () => {
   const rightButton = document.querySelector(".right-device-button");
   const middleButton = document.querySelector(".middle-device-button");
   const deviceButtons = document.querySelectorAll('[class$="device-button"]');
+  const screenTrack = document.querySelector(".screen-track");
 
   middleButton.addEventListener("click", () => {
-    console.log("hereQ")
-    canvas.hidden = !canvas.hidden;
-    clock.hidden = !clock.hidden;
-  })
+    screenTrack.classList.toggle("show-clock");
+  });
 
   const audio = new Audio("https://fishfinna.github.io/neocities-site/assets/audio/effects/a.wav");
   audio.volume = 0.25;
@@ -33,7 +32,7 @@ window.addEventListener("load", () => {
   function centerPet() {
     pet.size = canvas.width * 0.4;
     pet.x = (canvas.width - pet.size) / 2;
-    pet.y = canvas.height - pet.size - 6;
+    pet.y = canvas.height - pet.size - 30;
   }
 
   function decideNextAction() {
@@ -95,3 +94,27 @@ window.addEventListener("load", () => {
     });
   });
 });
+
+const timeEl = document.getElementById("time");
+const dateEl = document.getElementById("date");
+
+function ordinal(day) {
+  if (day >= 11 && day <= 13) return `${day}th`;
+  const suffix = { 1: "st", 2: "nd", 3: "rd" }[day % 10] || "th";
+  return `${day}${suffix}`;
+}
+
+function updateClock() {
+  const now = new Date();
+
+  const hours = now.getHours() % 12 || 12; // 12-hour, so 0 becomes 12
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const period = now.getHours() >= 12 ? "PM" : "AM";
+  timeEl.textContent = `${hours}:${minutes} ${period}`;
+
+  const month = now.toLocaleString("en-US", { month: "short" });
+  dateEl.textContent = `${month} ${ordinal(now.getDate())}, ${now.getFullYear()}`;
+}
+
+updateClock();
+setInterval(updateClock, 1000);

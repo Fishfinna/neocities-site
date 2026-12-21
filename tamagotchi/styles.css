@@ -1,10 +1,18 @@
 :root {
     --background-color: #f9edf0;
     --background-container: #e6d6dd;
-    --text: #7c6d74;
+    --text: #616d57;
+    --text-alt: #8a8b74b4;
     --screen-lighter: #8f8f8f;
     --screen-lights: #50584b64;
     --screen-darks: #2c2c2b;
+}
+
+#clock h2 {
+    margin-top: 35px;
+    font-size: 2.55rem;
+    margin-bottom: -10px;
+    color: var(--text-alt)
 }
 
 @font-face {
@@ -27,6 +35,33 @@ button.back-button {
     color: var(--text);
     align-self: flex-start;
     cursor: pointer;
+}
+
+.screen {
+    margin-top: 25px;
+    width: 165px;
+    height: 165px;
+    position: absolute;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.screen-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.35s ease-in-out;
+}
+
+.screen-track.show-clock {
+    transform: translateX(-100%);
+}
+
+#canvas, #clock {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    text-align: center;
 }
 
 .tomogachi-container {
@@ -92,12 +127,12 @@ button.back-button {
 
         :hover {
             cursor: pointer;
-            filter: brightness(90%);
+            filter: brightness(110%);
         }
 
         :active {
             cursor: pointer;
-            transform: scale(1.05);
+            transform: scale(1.1);
         }
     }
 }
@@ -124,15 +159,6 @@ button.back-button {
 #tomogachi-shell {
     width: 600px;
     image-rendering: pixelated;
-}
-
-#canvas, #clock {
-    margin-top: 25px;
-    width: 165px;
-    height: 165px;
-    position: absolute;
-    border-radius: 20px;
-    text-align: center;
 }
 
 #pet {
