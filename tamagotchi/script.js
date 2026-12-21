@@ -1,11 +1,18 @@
 window.addEventListener("load", () => {
   const canvas = document.getElementById("canvas");
+  const clock = document.getElementById("clock")
   const ctx = canvas.getContext("2d");
   const petImg = document.getElementById("pet");
   const leftButton = document.querySelector(".left-device-button");
   const rightButton = document.querySelector(".right-device-button");
   const middleButton = document.querySelector(".middle-device-button");
   const deviceButtons = document.querySelectorAll('[class$="device-button"]');
+
+  middleButton.addEventListener("click", () => {
+    console.log("hereQ")
+    canvas.hidden = !canvas.hidden;
+    clock.hidden = !clock.hidden;
+  })
 
   const audio = new Audio("https://fishfinna.github.io/neocities-site/assets/audio/effects/a.wav");
   audio.volume = 0.25;
@@ -84,7 +91,7 @@ window.addEventListener("load", () => {
   deviceButtons.forEach((button) => {
     button.addEventListener("click", () => {
       audio.currentTime = 0;
-      audio.play().catch(() => {});
+      audio.play().catch(() => { });
     });
   });
 });

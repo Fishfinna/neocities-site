@@ -126,13 +126,13 @@ button.back-button {
     image-rendering: pixelated;
 }
 
-#canvas {
-    display: block;
+#canvas, #clock {
     margin-top: 25px;
     width: 165px;
     height: 165px;
     position: absolute;
     border-radius: 20px;
+    text-align: center;
 }
 
 #pet {
