@@ -90,6 +90,29 @@ button.back-button {
         transform: scale(0.5);
     }
 
+    .icons {
+        position: absolute;
+        top: 260px;
+        transform: scale(1.5);
+        filter: brightness(.5);
+
+        button {
+            cursor: pointer;
+
+            :hover {
+                transform: scale(1.05);
+                filter: brightness(1.4);
+            }
+        }
+    }
+
+    button {
+        padding: 0;
+        border: none;
+        background-color: transparent;
+        border-radius: 30px;
+    }
+
     .tomogachi-buttons {
         position: absolute;
         bottom: 145px;
