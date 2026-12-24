@@ -93,6 +93,13 @@ window.addEventListener("load", () => {
       audio.play().catch(() => { });
     });
   });
+
+  // interact with creature
+  leftButton.addEventListener("click", () => console.log("test"))
+
+  function feed() {
+    console.log("feed")
+  }
 });
 
 const timeEl = document.getElementById("time");
