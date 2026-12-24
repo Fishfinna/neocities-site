@@ -8,8 +8,10 @@ window.addEventListener("load", () => {
   const middleButton = document.querySelector(".middle-device-button");
   const deviceButtons = document.querySelectorAll('[class$="device-button"]');
   const screenTrack = document.querySelector(".screen-track");
+  const screenIcons = document.getElementById("screen-icons")
+  const screenIconButtons = screenIcons.querySelectorAll("button")
 
-  middleButton.addEventListener("click", () => {
+  rightButton.addEventListener("click", () => {
     screenTrack.classList.toggle("show-clock");
   });
 
@@ -95,12 +97,25 @@ window.addEventListener("load", () => {
   });
 
   // interact with creature
-  leftButton.addEventListener("click", () => console.log("test"))
+  let target = -1;
 
-  function feed() {
-    console.log("feed")
-  }
+  leftButton.addEventListener("click", () => {
+    const buttonCount = screenIconButtons.length;
+    if (target > -1) screenIconButtons[target].classList.remove("test")
+    target = (target + 1) < buttonCount ? target + 1 : 0;
+    screenIconButtons[target].classList.add("test")
+    console.log(screenIconButtons[target])
+  })
+
+  middleButton.addEventListener("click", () => {
+    if (target == -1) return;
+    screenIconButtons[target].click();
+  })
 });
+
+function feed() {
+  console.log("feed")
+}
 
 const timeEl = document.getElementById("time");
 const dateEl = document.getElementById("date");
