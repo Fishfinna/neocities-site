@@ -97,17 +97,18 @@ button.back-button {
         filter: brightness(.5);
 
         button {
+            scale: 1;
+            transition: all 0.15s ease-in-out;
             cursor: pointer;
+            filter: brightness(.8);
 
-            :hover {
-                transform: scale(1.05);
-                filter: brightness(1.4);
+
+            &:hover, &.selected {
+                scale: 1.2;
+                filter: brightness(2);
             }
         }
     }
-        .test {
-                background-color: red;
-            }
 
     button {
         padding: 0;

@@ -98,12 +98,13 @@ window.addEventListener("load", () => {
 
   // interact with creature
   let target = -1;
+  const selectedName = "selected"
 
   leftButton.addEventListener("click", () => {
     const buttonCount = screenIconButtons.length;
-    if (target > -1) screenIconButtons[target].classList.remove("test")
+    if (target > -1) screenIconButtons[target].classList.remove(selectedName)
     target = (target + 1) < buttonCount ? target + 1 : 0;
-    screenIconButtons[target].classList.add("test")
+    screenIconButtons[target].classList.add(selectedName)
     console.log(screenIconButtons[target])
   })
 
