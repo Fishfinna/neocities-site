@@ -98,14 +98,14 @@ button.back-button {
 
         button {
             scale: 1;
-            transition: all 0.15s ease-in-out;
+            transition: scale 0.15s ease-in-out;
             cursor: pointer;
-            filter: brightness(.8);
+            filter: invert(38%) sepia(89%) saturate(2476%) hue-rotate(96deg) brightness(228%) contrast(10%);
 
 
             &:hover, &.selected {
                 scale: 1.2;
-                filter: brightness(2);
+                filter: invert(30%) sepia(89%) saturate(76%) hue-rotate(96deg) brightness(628%) contrast(69%);
             }
         }
     }
