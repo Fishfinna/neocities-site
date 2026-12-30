@@ -1,15 +1,15 @@
 :root {
     --background-color: #f9edf0;
     --background-container: #e6d6dd;
-    --text: #616d57;
-    --text-alt: #8a8b74b4;
+    --text: #3e4437;
+    --text-alt: #5a644f;
     --screen-lighter: #8f8f8f;
     --screen-lights: #50584b64;
     --screen-darks: #2c2c2b;
 }
 
 #clock h2 {
-    margin-top: 35px;
+    margin-top: 55px;
     font-size: 2.55rem;
     margin-bottom: -10px;
     color: var(--text-alt)
@@ -94,18 +94,26 @@ button.back-button {
         position: absolute;
         top: 260px;
         transform: scale(1.5);
-        filter: brightness(.5);
 
         button {
             scale: 1;
-            transition: scale 0.15s ease-in-out;
             cursor: pointer;
-            filter: invert(38%) sepia(89%) saturate(2476%) hue-rotate(96deg) brightness(228%) contrast(10%);
+            opacity: 1;
+            transition:
+                scale 0.35s ease-in-out,
+                opacity 0.1s linear;
+            /* #5a644f */
+            filter: invert(25%) sepia(12%) saturate(564%) hue-rotate(45deg) brightness(95%) contrast(94%);
 
 
             &:hover, &.selected {
                 scale: 1.2;
-                filter: invert(30%) sepia(89%) saturate(76%) hue-rotate(96deg) brightness(628%) contrast(69%);
+                /* #3e4437 */
+                filter: invert(39%) sepia(11%) saturate(640%) hue-rotate(46deg) brightness(92%) contrast(90%);
+            }
+
+            &.hidden {
+                opacity: 0;
             }
         }
     }

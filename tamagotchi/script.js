@@ -1,6 +1,9 @@
+let isClock = false;
+let clockInterval = null;
+
 window.addEventListener("load", () => {
   const canvas = document.getElementById("canvas");
-  const clock = document.getElementById("clock")
+  const clock = document.getElementById("clock");
   const ctx = canvas.getContext("2d");
   const petImg = document.getElementById("pet");
   const leftButton = document.querySelector(".left-device-button");
@@ -8,14 +11,30 @@ window.addEventListener("load", () => {
   const middleButton = document.querySelector(".middle-device-button");
   const deviceButtons = document.querySelectorAll('[class$="device-button"]');
   const screenTrack = document.querySelector(".screen-track");
-  const screenIcons = document.getElementById("screen-icons")
-  const screenIconButtons = screenIcons.querySelectorAll("button")
+  const screenIcons = document.getElementById("screen-icons");
+  const screenIconButtons = screenIcons.querySelectorAll("button");
 
   rightButton.addEventListener("click", () => {
-    screenTrack.classList.toggle("show-clock");
+    setClockMode(!isClock);
   });
 
-  const audio = new Audio("https://fishfinna.github.io/neocities-site/assets/audio/effects/a.wav");
+  function setClockMode(enabled) {
+    isClock = enabled;
+    screenTrack.classList.toggle("show-clock", isClock);
+    screenIconButtons.forEach((button) =>
+      button.classList.toggle("hidden", isClock),
+    );
+
+    clearInterval(clockInterval);
+    if (isClock) {
+      updateClock(); // show the right time immediately
+      clockInterval = setInterval(updateClock, 1000);
+    }
+  }
+
+  const audio = new Audio(
+    "https://fishfinna.github.io/neocities-site/assets/audio/effects/a.wav",
+  );
   audio.volume = 0.25;
 
   function resizeCanvas() {
@@ -29,7 +48,15 @@ window.addEventListener("load", () => {
     centerPet();
   });
 
-  const pet = { x: 0, y: 0, size: 0, speed: 0.4, direction: 1, walkTimer: 0, nextDecision: 0 };
+  const pet = {
+    x: 0,
+    y: 0,
+    size: 0,
+    speed: 0.4,
+    direction: 1,
+    walkTimer: 0,
+    nextDecision: 0,
+  };
 
   function centerPet() {
     pet.size = canvas.width * 0.4;
@@ -92,30 +119,36 @@ window.addEventListener("load", () => {
   deviceButtons.forEach((button) => {
     button.addEventListener("click", () => {
       audio.currentTime = 0;
-      audio.play().catch(() => { });
+      audio.play().catch(() => {});
     });
   });
 
-  // interact with creature
   let target = -1;
-  const selectedName = "selected"
+  const selectedName = "selected";
 
   leftButton.addEventListener("click", () => {
+    if (isClock) return;
     const buttonCount = screenIconButtons.length;
-    if (target > -1) screenIconButtons[target].classList.remove(selectedName)
-    target = (target + 1) < buttonCount ? target + 1 : 0;
-    screenIconButtons[target].classList.add(selectedName)
-    console.log(screenIconButtons[target])
-  })
+    if (target > -1) screenIconButtons[target].classList.remove(selectedName);
+    target = target + 1 < buttonCount ? target + 1 : 0;
+    screenIconButtons[target].classList.add(selectedName);
+    console.log(screenIconButtons[target]);
+  });
 
   middleButton.addEventListener("click", () => {
-    if (target == -1) return;
+    if (isClock || target === -1) return;
     screenIconButtons[target].click();
-  })
+  });
+
+  setClockMode(isClock);
 });
 
 function feed() {
-  console.log("feed")
+  console.log("feed");
+}
+
+function bath() {
+  console.log("bath");
 }
 
 const timeEl = document.getElementById("time");
@@ -138,6 +171,3 @@ function updateClock() {
   const month = now.toLocaleString("en-US", { month: "short" });
   dateEl.textContent = `${month} ${ordinal(now.getDate())}, ${now.getFullYear()}`;
 }
-
-updateClock();
-setInterval(updateClock, 1000);
