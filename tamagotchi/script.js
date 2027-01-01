@@ -1,6 +1,8 @@
 let isClock = false;
 let clockInterval = null;
 
+let food = 0;
+
 window.addEventListener("load", () => {
   const canvas = document.getElementById("canvas");
   const clock = document.getElementById("clock");
@@ -145,6 +147,7 @@ window.addEventListener("load", () => {
 
 function feed() {
   console.log("feed");
+  food += 1;
 }
 
 function bath() {
